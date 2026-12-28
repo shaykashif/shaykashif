@@ -10,7 +10,9 @@
 // hero_wide (wide crop swapped in for a tall hero on desktop; defaults to og_image),
 // voiceover (name of audio/<name>.mp3 and audio/<name>.json, word timings, to
 // add a "Listen to this article" player), podcast_url (episode link shown
-// under the byline).
+// under the byline), layout (longform: roomier type and section breaks for long
+// pieces; --- in the draft is a scene break), jump_to and jump_label (a link
+// under the byline to a heading id, e.g. deluge).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -223,9 +225,10 @@ ${fm.subtitle_2 ? `      <p class="subtitle">${esc(fm.subtitle_2)}</p>
 ${podcast ? `      <div class="listen">
         <a class="listen-spotify" href="${esc(podcast)}" target="_blank" rel="noopener" title="Good Morning Planet Earth with Shay Kashif">Listen on Spotify</a>
       </div>
+` : ""}${fm.jump_to ? `      <p class="article-jump"><a href="#${esc(fm.jump_to)}">${esc(fm.jump_label || "Skip ahead")} &darr;</a></p>
 ` : ""}    </div>
 
-    <article class="article-body">
+    <article class="article-body${fm.layout === "longform" ? " longform" : ""}">
 ${hero.portrait}${body}
     </article>
   </main>
