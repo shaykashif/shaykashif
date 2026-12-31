@@ -143,7 +143,7 @@ let current = 0;
 GALLERY.images.forEach((img, i) => {
   const cell = document.createElement('div');
   cell.className = 'photo-cell';
-  cell.innerHTML = `<img src="${GALLERY.folder}/web/${img.src}" alt="${img.caption}" loading="lazy" />${img.caption ? `<span class="photo-caption">${img.caption}</span>` : ''}`;
+  cell.innerHTML = `<img src="${img.src}" alt="${img.caption}" loading="lazy" />${img.caption ? `<span class="photo-caption">${img.caption}</span>` : ''}`;
   cell.addEventListener('click', () => openLightbox(i));
   grid.appendChild(cell);
 });
@@ -160,7 +160,7 @@ function closeLightbox() {
 }
 function updateLightbox() {
   const img = GALLERY.images[current];
-  lbImg.src = `${GALLERY.folder}/web/${img.src}`;
+  lbImg.src = img.src;
   lbCaption.textContent = img.caption || '';
   lbCounter.textContent = `${current + 1} / ${GALLERY.images.length}`;
 }
