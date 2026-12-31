@@ -128,7 +128,7 @@
       columns: 3 280px;
       column-gap: 3px;
     }
-    .gallery-photo {
+    .gallery-photo { width: 100%; border: 0; background: none; padding: 0; text-align: left; font: inherit;
       break-inside: avoid; display: block;
       margin-bottom: 3px; overflow: hidden;
       cursor: zoom-in; position: relative;
@@ -141,6 +141,7 @@
       filter: brightness(0.75);
       transform: scale(1.025);
     }
+    .gallery-photo:focus-visible { outline: 2px solid white; outline-offset: -3px; }
     .photo-caption {
       position: absolute; bottom: 0; left: 0; right: 0;
       padding: 28px 14px 12px;
@@ -148,7 +149,7 @@
       font-size: 11px; letter-spacing: .06em; color: var(--grey-100);
       opacity: 0; transition: opacity .3s ease; pointer-events: none;
     }
-    .gallery-photo:hover .photo-caption { opacity: 1; }
+    .gallery-photo:is(:hover, :focus-visible) .photo-caption { opacity: 1; }
 
     /* ── Lightbox ── */
     .lightbox {
@@ -288,18 +289,18 @@
     year:        "2025",
     description: "Summer evenings in Kreuzberg, when the sun barely sets and the streets stay full until late. The full story is in the photo essay Golden Hour: Kreuzberg.",
     images: [
-      { src: "https://photos.shaykas.com/Kreuzberg/IMG_1104.webp", caption: "" },
-      { src: "https://photos.shaykas.com/Kreuzberg/r002-002.webp", caption: "" },
-      { src: "https://photos.shaykas.com/Kreuzberg/r002-003.webp", caption: "" },
-      { src: "https://photos.shaykas.com/Kreuzberg/r002-004.webp", caption: "" },
-      { src: "https://photos.shaykas.com/Kreuzberg/r002-005.webp", caption: "" },
-      { src: "https://photos.shaykas.com/Kreuzberg/r002-006.webp", caption: "" },
-      { src: "https://photos.shaykas.com/Kreuzberg/r002-007.webp", caption: "" },
-      { src: "https://photos.shaykas.com/Kreuzberg/IMG_6518.webp", caption: "" },
-      { src: "https://photos.shaykas.com/Kreuzberg/r002-008.webp", caption: "" },
-      { src: "https://photos.shaykas.com/Kreuzberg/r002-009.webp", caption: "" },
-      { src: "https://photos.shaykas.com/Kreuzberg/r002-010.webp", caption: "" },
-      { src: "https://photos.shaykas.com/Kreuzberg/r002-011.webp", caption: "" }
+      { src: "https://photos.shaykas.com/Kreuzberg/IMG_1104.webp", caption: "A figure in the shade beside a parked car" },
+      { src: "https://photos.shaykas.com/Kreuzberg/r002-002.webp", caption: "Apartment balconies in late afternoon light" },
+      { src: "https://photos.shaykas.com/Kreuzberg/r002-003.webp", caption: "Sunlight and tree shadows on a yellow courtyard wall" },
+      { src: "https://photos.shaykas.com/Kreuzberg/r002-004.webp", caption: "Graffiti under a row of balconies" },
+      { src: "https://photos.shaykas.com/Kreuzberg/r002-005.webp", caption: "A tree shading an apartment facade" },
+      { src: "https://photos.shaykas.com/Kreuzberg/r002-006.webp", caption: "Crowds between the buildings at an intersection" },
+      { src: "https://photos.shaykas.com/Kreuzberg/r002-007.webp", caption: "Pedestrians on a sunlit sidewalk" },
+      { src: "https://photos.shaykas.com/Kreuzberg/IMG_6518.webp", caption: "Golden light on a corner building" },
+      { src: "https://photos.shaykas.com/Kreuzberg/r002-008.webp", caption: "Tall grasses in front of a café terrace" },
+      { src: "https://photos.shaykas.com/Kreuzberg/r002-009.webp", caption: "Bicycles outside a shaded café" },
+      { src: "https://photos.shaykas.com/Kreuzberg/r002-010.webp", caption: "A small balcony on a rounded corner" },
+      { src: "https://photos.shaykas.com/Kreuzberg/r002-011.webp", caption: "An outdoor table in a patch of evening light" }
     ]
   };
   /* ═══════════════════════════════════════════════════════════════
@@ -334,7 +335,7 @@
   // ── Build photo grid ───────────────────────────────────────────
   const grid = document.getElementById('gallery-grid');
   GALLERY.images.forEach((photo, i) => {
-    const div = document.createElement('div');
+    const div = document.createElement('button');
     div.className = 'gallery-photo';
 
     const img = document.createElement('img');
@@ -346,6 +347,7 @@
     if (photo.caption) {
       const cap = document.createElement('div');
       cap.className = 'photo-caption';
+      cap.setAttribute('aria-hidden', 'true');
       cap.textContent = photo.caption;
       div.appendChild(cap);
     }

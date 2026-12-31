@@ -33,16 +33,29 @@
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       margin-top: 8px;
     }
-    .window { display: block; color: var(--fg); text-decoration: none; }
+    .window { position: relative; display: block; color: var(--fg); text-decoration: none; }
     .arch {
       position: relative; aspect-ratio: 4 / 5;
       background: var(--line); overflow: hidden;
     }
     .arch img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease; }
-    .window:hover .arch img { transform: scale(1.04); }
     .develop .arch img { opacity: 0; transform: translateY(8px); filter: grayscale(1) contrast(1.8) brightness(1.35); transition: opacity .55s steps(10, end), transform .55s steps(8, end), filter .9s steps(12, end); }
     .develop .arch img.shown { opacity: 1; transform: none; filter: none; }
-    .develop .window:hover .arch img.shown { transform: scale(1.04); }
+    .album-preview {
+      position: absolute; inset: auto 0 0; padding: 44px 14px 14px;
+      background: linear-gradient(transparent, rgb(0 0 0 / 74%) 40%, rgb(0 0 0 / 85%));
+      color: white; opacity: 0; pointer-events: none; transition: opacity .2s ease;
+    }
+    .album-preview strong { display: block; font: 600 16px/1.15 var(--display); text-wrap: balance; text-shadow: 0 1px 4px #0009; }
+    .album-preview small { display: block; margin-top: 4px; font-size: 12px; color: #ddd; }
+    .samples { display: flex; gap: 4px; margin-top: 10px; }
+    .samples img { width: calc((100% - 8px) / 3); aspect-ratio: 1.25; object-fit: cover; }
+    .window:focus-visible .album-preview { opacity: 1; }
+    @media (hover: hover) {
+      .window:hover .album-preview { opacity: 1; }
+      .develop .window:hover .arch img.shown { transform: scale(1.04); }
+    }
+    @media (prefers-reduced-motion: reduce) { .album-preview { transition: none; } }
     @media (max-width: 520px) { .windows { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
   </style>
 </head>
@@ -56,123 +69,159 @@
 
     <ul class="windows">
       <li>
-        <a class="window" href="/gallery-tour-du-mont-blanc" title="Tour du Mont Blanc">
+        <a class="window" href="/gallery-tour-du-mont-blanc" data-count="19" data-samples="054bfb853844.webp c4a1fa278c97.webp d66a8712d819.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Film/tour-du-mont-blanc/thumb/14259596a102.webp" width="720" height="900" alt="Tour du Mont Blanc" fetchpriority="high" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-san-francisco-monochrome" title="San Francisco in Black and White">
+        <a class="window" href="/gallery-san-francisco-monochrome" data-count="16" data-samples="728353d44f66.webp fd9db33e3ffd.webp 6859f5deebc0.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Film/san-francisco-monochrome/thumb/906e4c80c2a2.webp" width="720" height="900" alt="San Francisco in Black and White" fetchpriority="high" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-shasta" title="Mount Shasta">
+        <a class="window" href="/gallery-shasta" data-count="13" data-samples="e73762977305.webp fbad567a22f7.webp bb1715b89600.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Film/shasta/thumb/94af37c93d53.webp" width="720" height="900" alt="Mount Shasta" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-west-end-museum" title="West End Museum">
+        <a class="window" href="/gallery-west-end-museum" data-count="15" data-samples="506ae4f01a09.webp 11f7d8230b01.webp f867198be6aa.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Film/west-end-museum/thumb/53f29582a8bd.webp" width="720" height="900" alt="West End Museum" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-golden-gate" title="Golden Gate at Dusk">
+        <a class="window" href="/gallery-golden-gate" data-count="11" data-samples="9265529a5c5a.webp c5caa20bf9f7.webp 4844580cc341.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Film/golden-gate/thumb/41b84847b615.webp" width="720" height="900" alt="Golden Gate at Dusk" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-wannsee" title="Wannsee">
+        <a class="window" href="/gallery-wannsee" data-count="14" data-samples="67316482b098.webp d7ddb2dfcd5f.webp 5781dccd4a6a.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Film/wannsee/thumb/4e8b496cbfbc.webp" width="720" height="900" style="object-position: right center" alt="Wannsee" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-monadnock" title="Mount Monadnock">
+        <a class="window" href="/gallery-monadnock" data-count="9" data-samples="8521ed2da605.webp a9da4596b3a9.webp d12941ae5fea.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Film/monadnock/thumb/6672a7dff33d.webp" width="720" height="900" alt="Mount Monadnock" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-berlin" title="Berlin">
+        <a class="window" href="/gallery-berlin" data-count="16" data-samples="c526def523f0.webp 264a29186851.webp 9556514f97d8.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Film/berlin/thumb/8c2fe1006911.webp" width="720" height="900" style="object-position: 27% center" alt="Berlin" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-mendocino" title="Mendocino">
+        <a class="window" href="/gallery-mendocino" data-count="6" data-samples="0a75ff1dd712.webp 9c89d899b479.webp cfeed2833f52.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Film/mendocino/thumb/24c62d8cc7ef.webp" width="720" height="900" alt="Mendocino" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-exeter-spring" title="Spring at Exeter">
+        <a class="window" href="/gallery-exeter-spring" data-count="16" data-samples="6f9ebfc7e942.webp 06bb794da4de.webp 0360697a1d12.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Film/exeter-spring/thumb/3152863ee665.webp" width="720" height="900" alt="Spring at Exeter" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-geneva" title="Geneva">
+        <a class="window" href="/gallery-geneva" data-count="8" data-samples="07be8e167885.webp e0744ff1d5c0.webp ec0e4eaa0a64.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Film/geneva/thumb/3eb88fdd8198.webp" width="720" height="900" alt="Geneva" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-new-hampshire" title="New Hampshire">
+        <a class="window" href="/gallery-new-hampshire" data-count="13" data-samples="97bf9838f7bf.webp 5fecb13d7571.webp 9aa844615ba6.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Film/new-hampshire/thumb/5534410b832b.webp" width="720" height="900" alt="New Hampshire" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-san-francisco" title="San Francisco in Color">
+        <a class="window" href="/gallery-san-francisco" data-count="13" data-samples="a55901aa6f27.webp 4d5710a401f6.webp fb902f08cf75.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Film/san-francisco/thumb/ab23b538b782.webp" width="720" height="900" alt="San Francisco in Color" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-waterfalls-and-peaks" title="Waterfalls &amp; Peaks">
+        <a class="window" href="/gallery-waterfalls-and-peaks" data-count="10" data-samples="413482430c04.webp 92e87000d592.webp f81d15b0ae7c.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Film/waterfalls-and-peaks/thumb/fcca71b77cb7.webp" width="720" height="900" alt="Waterfalls &amp; Peaks" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-boston-cambridge" title="Boston &amp; Cambridge">
+        <a class="window" href="/gallery-boston-cambridge" data-count="14" data-samples="d9723c67078b.webp 303f133d7135.webp ebd9aa8ae106.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Film/boston-cambridge/thumb/6511b3314e37.webp" width="720" height="900" alt="Boston &amp; Cambridge" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-snow-trails" title="Winter in New Hampshire">
+        <a class="window" href="/gallery-snow-trails" data-count="13" data-samples="36ea15bc5c5d.webp a1a3bfb4d45d.webp 0b7dd04326ca.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Film/snow-trails/thumb/3cb55b4fedf3.webp?v=1" width="720" height="900" alt="Winter in New Hampshire" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-sachsenhausen" title="Sachsenhausen Memorial">
+        <a class="window" href="/gallery-sachsenhausen" data-count="8" data-samples="49550eb6a0f1.webp ce68ad59e10a.webp f5bd5d062f42.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Film/sachsenhausen/thumb/0bdc17b0847b.webp?v=1" width="720" height="900" alt="Sachsenhausen Memorial" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-kreuzberg">
+        <a class="window" href="/gallery-kreuzberg" data-count="12" data-samples="r002-003.webp IMG_6518.webp r002-011.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Kreuzberg/thumb/IMG_1104.webp" width="720" height="900" alt="Cover photo for Golden Hour: Kreuzberg" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-hyde-park">
+        <a class="window" href="/gallery-hyde-park" data-count="26" data-samples="00270006.webp 00270012.webp 00270026.webp">
           <div class="arch"><img src="https://photos.shaykas.com/HydePark/thumb/00270005.webp" width="720" height="900" alt="Cover photo for Hyde Park, London" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-winter-pea">
+        <a class="window" href="/gallery-winter-pea" data-count="6" data-samples="R1-03816-029A.webp R1-03816-032A.webp R1-03816-036A.webp">
           <div class="arch"><img src="https://photos.shaykas.com/WinterPEA/thumb/R1-03816-027A.webp" width="720" height="900" alt="Cover photo for Winter at Exeter" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-pea-fall">
+        <a class="window" href="/gallery-pea-fall" data-count="22" data-samples="R1-00673-007A.webp R1-01134-017A.webp R1-01134-026A.webp">
           <div class="arch"><img src="https://photos.shaykas.com/PEA%20Fall/thumb/R1-00671-030A.webp" width="720" height="900" alt="Cover photo for PEA Fall" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-sf-marin">
+        <a class="window" href="/gallery-sf-marin" data-count="10" data-samples="R1-03816-010A.webp R1-03816-017A.webp R1-03816-026A.webp">
           <div class="arch"><img src="https://photos.shaykas.com/SF%20Marin/thumb/R1-03816-003A.webp" width="720" height="900" alt="Cover photo for SF &amp; Marin" loading="lazy" decoding="async" /></div>
         </a>
       </li>
       <li>
-        <a class="window" href="/gallery-yosemite">
+        <a class="window" href="/gallery-yosemite" data-count="14" data-samples="R1-00671-004A.webp R1-00673-024A.webp R1-00673-027A.webp">
           <div class="arch"><img src="https://photos.shaykas.com/Yosemite%20and%20Summer/thumb/R1-00671-003A.webp" width="720" height="900" alt="Cover photo for Yosemite &amp; Summer" loading="lazy" decoding="async" /></div>
         </a>
       </li>
     </ul>
   </main>
   <script>
+  // Keep the sample images off the network until a visitor previews an album.
+  document.querySelectorAll('.window').forEach(link => {
+    const cover = link.querySelector('.arch img');
+    const name = cover.alt.replace(/^Cover photo for /, '');
+    link.setAttribute('aria-label', name + ', ' + link.dataset.count + ' photos');
+
+    function preview() {
+      if (link.querySelector('.album-preview')) return;
+      const panel = document.createElement('div');
+      panel.className = 'album-preview';
+      panel.setAttribute('aria-hidden', 'true');
+      const title = document.createElement('strong');
+      title.textContent = name;
+      const count = document.createElement('small');
+      count.textContent = link.dataset.count + ' photos';
+      const samples = document.createElement('div');
+      samples.className = 'samples';
+      for (const file of link.dataset.samples.split(' ')) {
+        const image = new Image();
+        image.alt = '';
+        image.onerror = () => image.remove();
+        image.src = new URL(file, cover.src).href;
+        samples.appendChild(image);
+      }
+      panel.append(title, count, samples);
+      link.appendChild(panel);
+    }
+
+    link.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') preview();
+    });
+    link.addEventListener('focus', () => {
+      if (link.matches(':focus-visible')) preview();
+    });
+  });
+
   // Windows materialize as the page loads, in a wave from the top-left; ones
   // further down do the same as they scroll into view.
   (function () {

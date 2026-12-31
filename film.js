@@ -13,6 +13,12 @@ function show(index) {
 }
 
 frames.forEach((frame, index) => {
+  const caption = document.createElement('span');
+  caption.className = 'photo-caption';
+  caption.setAttribute('aria-hidden', 'true');
+  caption.textContent = frame.querySelector('img').alt;
+  frame.appendChild(caption);
+
   frame.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();

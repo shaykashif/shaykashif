@@ -128,7 +128,7 @@
       columns: 3 280px;
       column-gap: 3px;
     }
-    .gallery-photo {
+    .gallery-photo { width: 100%; border: 0; background: none; padding: 0; text-align: left; font: inherit;
       break-inside: avoid; display: block;
       margin-bottom: 3px; overflow: hidden;
       cursor: zoom-in; position: relative;
@@ -141,6 +141,7 @@
       filter: brightness(0.75);
       transform: scale(1.025);
     }
+    .gallery-photo:focus-visible { outline: 2px solid white; outline-offset: -3px; }
     .photo-caption {
       position: absolute; bottom: 0; left: 0; right: 0;
       padding: 28px 14px 12px;
@@ -148,7 +149,7 @@
       font-size: 11px; letter-spacing: .06em; color: var(--grey-100);
       opacity: 0; transition: opacity .3s ease; pointer-events: none;
     }
-    .gallery-photo:hover .photo-caption { opacity: 1; }
+    .gallery-photo:is(:hover, :focus-visible) .photo-caption { opacity: 1; }
 
     /* ── Lightbox ── */
     .lightbox {
@@ -288,32 +289,32 @@
     year:        "2025",
     description: "A roll of Ektar 100 through Hyde Park and Kensington Gardens. Ektar's vivid reds and exceptionally fine grain make it well suited to this kind of ambient daylight work — catching the park's geometry, the texture of old stone, and the quiet between the tourists.",
     images: [
-      { src: "https://photos.shaykas.com/HydePark/00270005.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270006.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270008.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270010.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270011.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270012.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270013.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270014.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270015.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270020.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270021.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270022.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270023.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270025.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270026.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270028.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270029.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270031.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270032.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270033.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270034.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270035.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270036.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270037.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270038.webp", caption: "" },
-      { src: "https://photos.shaykas.com/HydePark/00270039.webp", caption: "" },
+      { src: "https://photos.shaykas.com/HydePark/00270005.webp", caption: "Sunlight across the tables of a lakeside café" },
+      { src: "https://photos.shaykas.com/HydePark/00270006.webp", caption: "Blue boats scattered across the Serpentine" },
+      { src: "https://photos.shaykas.com/HydePark/00270008.webp", caption: "A broad canopy over a sunlit meadow" },
+      { src: "https://photos.shaykas.com/HydePark/00270010.webp", caption: "A path curving into the shade" },
+      { src: "https://photos.shaykas.com/HydePark/00270011.webp", caption: "A row of cars beneath the trees" },
+      { src: "https://photos.shaykas.com/HydePark/00270012.webp", caption: "A squirrel perched on a branch" },
+      { src: "https://photos.shaykas.com/HydePark/00270013.webp", caption: "Picnickers in the shade of a large tree" },
+      { src: "https://photos.shaykas.com/HydePark/00270014.webp", caption: "A red brick archway at the end of a path" },
+      { src: "https://photos.shaykas.com/HydePark/00270015.webp", caption: "Red berries in dappled light" },
+      { src: "https://photos.shaykas.com/HydePark/00270020.webp", caption: "A white tower rising above the treetops" },
+      { src: "https://photos.shaykas.com/HydePark/00270021.webp", caption: "Birds circling a round tower" },
+      { src: "https://photos.shaykas.com/HydePark/00270022.webp", caption: "Silhouettes watching birds in the sky" },
+      { src: "https://photos.shaykas.com/HydePark/00270023.webp", caption: "Birds crowding the rail at the water’s edge" },
+      { src: "https://photos.shaykas.com/HydePark/00270025.webp", caption: "Sunbeams through the trees" },
+      { src: "https://photos.shaykas.com/HydePark/00270026.webp", caption: "A white swan on the Serpentine" },
+      { src: "https://photos.shaykas.com/HydePark/00270028.webp", caption: "Tables along the lakeside terrace" },
+      { src: "https://photos.shaykas.com/HydePark/00270029.webp", caption: "Visitors beside a bright orange life ring" },
+      { src: "https://photos.shaykas.com/HydePark/00270031.webp", caption: "A dark bird in tall grass" },
+      { src: "https://photos.shaykas.com/HydePark/00270032.webp", caption: "A statue surrounded by leaves" },
+      { src: "https://photos.shaykas.com/HydePark/00270033.webp", caption: "A bridge and tower reflected in the water" },
+      { src: "https://photos.shaykas.com/HydePark/00270034.webp", caption: "Walkers on a tree-lined path" },
+      { src: "https://photos.shaykas.com/HydePark/00270035.webp", caption: "A view across the lawn from the shade" },
+      { src: "https://photos.shaykas.com/HydePark/00270036.webp", caption: "Fountains and a figure reflected in a pool" },
+      { src: "https://photos.shaykas.com/HydePark/00270037.webp", caption: "Runners passing walkers on a shaded path" },
+      { src: "https://photos.shaykas.com/HydePark/00270038.webp", caption: "A red double-decker bus and cyclist" },
+      { src: "https://photos.shaykas.com/HydePark/00270039.webp", caption: "A stone church across the street" },
     ]
   };
   /* ═══════════════════════════════════════════════════════════════
@@ -348,7 +349,7 @@
   // ── Build photo grid ───────────────────────────────────────────
   const grid = document.getElementById('gallery-grid');
   GALLERY.images.forEach((photo, i) => {
-    const div = document.createElement('div');
+    const div = document.createElement('button');
     div.className = 'gallery-photo';
 
     const img = document.createElement('img');
@@ -360,6 +361,7 @@
     if (photo.caption) {
       const cap = document.createElement('div');
       cap.className = 'photo-caption';
+      cap.setAttribute('aria-hidden', 'true');
       cap.textContent = photo.caption;
       div.appendChild(cap);
     }

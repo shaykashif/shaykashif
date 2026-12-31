@@ -10,8 +10,17 @@ body { margin: 0; color: #eee; background: #101010; font: 14px var(--display); }
 .film-bar h1 { margin: 0; font: 400 14px var(--display); text-align: right; }
 .film-bar span { color: #aaa; margin-left: 5px; font-variant-numeric: tabular-nums; }
 main.film { max-width: 1800px; padding: 0 5px; columns: 3 340px; column-gap: 5px; }
-.film a { display: block; margin: 0 0 5px; break-inside: avoid; cursor: zoom-in; background: #222; }
+.film a { position: relative; display: block; margin: 0 0 5px; break-inside: avoid; cursor: zoom-in; background: #222; }
 .film img { width: 100%; height: auto; display: block; }
+.film .photo-caption {
+  position: absolute; inset: auto 0 0; padding: 48px 18px 16px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 78%));
+  color: white; font-size: 14px; line-height: 1.4; pointer-events: none;
+  opacity: 0; transition: opacity .2s ease;
+}
+.film a:focus-visible .photo-caption { opacity: 1; }
+@media (hover: hover) { .film a:hover .photo-caption { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .film .photo-caption { transition: none; } }
 .film a:focus-visible { outline: 2px solid white; outline-offset: -4px; }
 html:has(dialog[open]) { overflow: hidden; }
 dialog {
