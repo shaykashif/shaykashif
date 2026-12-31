@@ -50,13 +50,36 @@
     .album-preview small { display: block; margin-top: 4px; font-size: 12px; color: #ddd; }
     .samples { display: flex; gap: 4px; margin-top: 10px; }
     .samples img { width: calc((100% - 8px) / 3); aspect-ratio: 1.25; object-fit: cover; }
+    .windows li { position: relative; }
+    .window { overflow: clip; }
+    .preview-toggle {
+      display: none; position: absolute; top: 0; right: 0; width: 44px; height: 44px;
+      padding: 0; border: 0; color: white; background: transparent; cursor: pointer;
+    }
+    .preview-toggle svg {
+      width: 30px; height: 30px; padding: 5px; border-radius: 50%;
+      background: rgb(0 0 0 / 58%); stroke: currentColor; stroke-width: 1.7;
+      stroke-linecap: round; fill: none;
+    }
+    .preview-toggle[aria-expanded="false"] .close,
+    .preview-toggle[aria-expanded="true"] .eye { display: none; }
+    @media (hover: none), (any-pointer: coarse) {
+      .preview-toggle { display: grid; place-items: center; }
+      .windows li:has(.preview-toggle[aria-expanded="true"]) .album-preview { opacity: 1; }
+    }
     .window:focus-visible .album-preview { opacity: 1; }
     @media (hover: hover) {
       .window:hover .album-preview { opacity: 1; }
       .develop .window:hover .arch img.shown { transform: scale(1.04); }
     }
     @media (prefers-reduced-motion: reduce) { .album-preview { transition: none; } }
-    @media (max-width: 520px) { .windows { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+    @media (max-width: 520px) {
+      .windows { grid-template-columns: repeat(2, 1fr); padding: 0; }
+      .album-preview { padding: 32px 9px 9px; }
+      .album-preview strong { font-size: 14px; }
+      .samples { margin-top: 7px; }
+    }
+    @media (max-width: 319px) { .windows { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body class="page-photos">
@@ -186,6 +209,19 @@
     </ul>
   </main>
   <script>
+  // A separate touch target keeps the cover itself a one-tap link.
+  let openToggle = null;
+  function closePreview() {
+    if (openToggle) openToggle.setAttribute('aria-expanded', 'false');
+    openToggle = null;
+  }
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.preview-toggle')) closePreview();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closePreview();
+  });
+
   // Keep the sample images off the network until a visitor previews an album.
   document.querySelectorAll('.window').forEach(link => {
     const cover = link.querySelector('.arch img');
@@ -220,6 +256,25 @@
     link.addEventListener('focus', () => {
       if (link.matches(':focus-visible')) preview();
     });
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'preview-toggle';
+    toggle.setAttribute('aria-label', 'Preview ' + name + ', ' + link.dataset.count + ' photos');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">
+      <g class="eye"><path d="M1.5 12Q12 -3 22.5 12Q12 27 1.5 12Z"/><circle cx="12" cy="12" r="3.5"/></g>
+      <path class="close" d="M6 6l12 12M6 18L18 6"/>
+    </svg>`;
+    toggle.addEventListener('click', () => {
+      const wasOpen = openToggle === toggle;
+      closePreview();
+      if (wasOpen) return;
+      preview();
+      openToggle = toggle;
+      toggle.setAttribute('aria-expanded', 'true');
+    });
+    link.after(toggle);
   });
 
   // Windows materialize as the page loads, in a wave from the top-left; ones
